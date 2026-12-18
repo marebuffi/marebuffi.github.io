@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mario Rebuffi · Lead UX Designer & Design Engineer</title>
-    <meta name="description" content="Lead UX designer with 15+ years on enterprise security web apps for Intel, McAfee, and Faraday. Deep front-end craft: HTML, CSS, JavaScript, web standards, and cross-browser compatibility.">
+    <meta name="description" content="Mario Rebuffi, Lead UX Designer and Design Engineer in Córdoba, Argentina. 15+ years in UX, including enterprise security tools and design systems at Intel, McAfee and Faraday.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Mario Rebuffi · Lead UX Designer & Design Engineer">
-    <meta property="og:description" content="Lead UX designer with 15+ years on enterprise security web apps for Intel, McAfee, and Faraday. Deep front-end craft: HTML, CSS, JavaScript, web standards, and cross-browser compatibility.">
+    <meta property="og:description" content="Mario Rebuffi, Lead UX Designer and Design Engineer in Córdoba, Argentina. 15+ years in UX, including enterprise security tools and design systems at Intel, McAfee and Faraday.">
     <meta property="og:url" content="https://marebuffi.github.io/">
     <meta property="og:image" content="https://marebuffi.github.io/screens/faraday-dashboard-1.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Mario Rebuffi · Lead UX Designer & Design Engineer">
-    <meta name="twitter:description" content="Lead UX designer with 15+ years on enterprise security web apps for Intel, McAfee, and Faraday. Deep front-end craft: HTML, CSS, JavaScript, web standards, and cross-browser compatibility.">
+    <meta name="twitter:description" content="Mario Rebuffi, Lead UX Designer and Design Engineer in Córdoba, Argentina. 15+ years in UX, including enterprise security tools and design systems at Intel, McAfee and Faraday.">
     <meta name="twitter:image" content="https://marebuffi.github.io/screens/faraday-dashboard-1.png">
     <script>
         try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -203,7 +203,7 @@
         .pipeline li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
         .pipeline li::before { counter-increment: step; content: counter(step); font-family: var(--display); font-weight: 700; color: var(--dark-muted); }
         .pipeline ol { counter-reset: step; }
-        .plugins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 14px; }
+        .plugins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 14px; }
         .plugin { display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-width: 0; }
         .plugin b { font-family: var(--display); font-size: 15px; font-weight: 650; display: block; line-height: 1.2; }
         .plugin span { font-size: 12.5px; color: var(--muted); }
@@ -226,6 +226,20 @@
         }
         .plugin:hover .stage img, .archive a:hover .stage img { transform: translateY(-4px) scale(1.03); }
         .tile-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 10px 4px; grid-column: 1 / -1; }
+
+        /* Motion design */
+        .reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+        .reel { color: inherit; text-decoration: none; font-size: 14px; cursor: zoom-in; }
+        .reel strong { display: block; margin: 12px 0 2px; font: 650 17px var(--display); }
+        .reel-frame { display: block; position: relative; overflow: hidden; aspect-ratio: 9/16; border-radius: var(--r); background: #100d18; }
+        .reel-frame img, .reel-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        #preview-toggle { font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 24px; background: var(--tile); color: var(--fg); padding: 9px 16px; cursor: pointer; }
+        #reel-player { margin: auto; padding: 0; border: none; background: black; border-radius: 16px; }
+        #reel-player::backdrop { background: rgba(5,5,10,.9); }
+        #reel-player video { display: block; width: auto; max-width: 92vw; height: auto; max-height: 88vh; }
+        #reel-player button { position: absolute; top: 10px; right: 10px; border: 0; border-radius: 50%; width: 42px; height: 42px; background: #000a; color: white; font-size: 24px; cursor: pointer; }
+        body:has(#reel-player[open]) { overflow: hidden; }
+        @media (max-width: 760px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
         /* Gallery */
         .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
@@ -335,7 +349,7 @@
             .s3 { grid-column: span 2; }
             .r2 { grid-row: auto; }
             .shot { min-height: 260px; }
-            .plugins { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .plugins { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .archive { grid-template-columns: repeat(6, minmax(0, 1fr)); }
             .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .contact { grid-template-columns: 1fr; }
@@ -357,19 +371,58 @@
             .jobs { padding: 4px 20px; }
             footer a { margin: 0 18px 0 0; }
         }
+        .print-heading { display: none; }
+        @page { margin: 13mm; }
+        @media print {
+            html, body, .page, .page * {
+                color: #151515 !important;
+                background: white !important;
+                box-shadow: none !important;
+                animation: none !important;
+            }
+            .page { max-width: none; margin: 0; padding: 0; }
+            .page > *, .lightbox, .job .hl, .section-head .label { display: none !important; }
+            .page > .print-heading, #experience, #experience + section, #skills, #skills + section {
+                display: block !important;
+                margin: 0;
+            }
+            .print-heading, .print-heading p, .job p, .job .co, .job .when, .skill .tag, .skill h4 {
+                font: 10pt/1.3 Arial, sans-serif;
+                max-width: none;
+            }
+            .print-heading strong { font-size: 18pt; }
+            .print-heading p { margin-top: 4pt; }
+            .section-head { padding: 10pt 0 3pt; break-after: avoid; }
+            .section-head h2 { font: bold 14pt Arial, sans-serif; letter-spacing: normal; }
+            .page .tile, .skill .tag { padding: 0; border: 0; overflow: visible; }
+            .jobs, .skill, .skill .tags { display: block; }
+            .job { grid-template-columns: 90pt 1fr; padding: 5pt 0; gap: 8pt; border-color: #ccc; }
+            .job, .skill { break-inside: avoid; }
+            .job h4, .job .co, .skill h4, .skill .tags, .skill .tag { display: inline; }
+            .job h4 { font: bold 11pt Arial, sans-serif; }
+            .job .co::before, .skill .tag + .tag::before { content: " · "; }
+            .skill h4 { font-weight: bold; margin-right: 5pt; }
+            .skill { line-height: 1.1; margin-top: 3pt; }
+        }
     </style>
 </head>
 <body>
 <div class="page">
+    <div class="print-heading">
+        <strong>Mario Rebuffi</strong> · Lead UX Designer &amp; Design Engineer
+        <p>Córdoba, Argentina · Remote worldwide · <a href="mailto:marebuffi@gmail.com">marebuffi@gmail.com</a></p>
+        <p><a href="https://marebuffi.github.io/">marebuffi.github.io</a> · <a href="https://linkedin.com/in/mario-rebuffi">linkedin.com/in/mario-rebuffi</a></p>
+        <p>15+ years in UX, including 12 years designing enterprise security products. I lead design teams, prototype in code and build reusable components for production.</p>
+    </div>
 
     <nav aria-label="Main">
         <a href="#" class="nav-logo">Mario Rebuffi</a>
         <div class="nav-right">
             <ul class="nav-links">
                 <li><a href="#work">Work</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#craft">Craft</a></li>
                 <li><a href="#groovelab">GrooveLab</a></li>
-                <li><a href="#experience">Experience</a></li>
                 <li><a href="#contact" class="cta">Contact</a></li>
             </ul>
             <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
@@ -382,14 +435,16 @@
     <!-- HERO -->
     <header class="grid">
         <div class="tile me s4 r2">
-            <span class="avail"><i></i>Open to Lead UX and Design Engineer roles</span>
+            <span class="avail"><i></i>Open to remote work worldwide · Córdoba, Argentina</span>
             <div>
                 <p class="label">Lead UX Designer · Design Engineer</p>
                 <h1 style="margin-top:12px">I design complex web apps. <span>And build what I design.</span></h1>
-                <p class="lede">15+ years in UX, more than a decade of it on enterprise security web apps for Intel, McAfee, and Faraday. Deep front-end craft: HTML, CSS, and JavaScript built to web standards and cross-browser compatibility, plus shaders, web animation, and video made with code. On the side, I build and keep shipping GrooveLab FX, my own audio plugin company.</p>
+                <p class="lede">I’m Mario Rebuffi, a UX designer with 15+ years of experience. At Faraday, I led a four-person UX team redesigning how security teams manage vulnerabilities. At Intel and McAfee, I designed and coded a component library used by 50+ developers.</p>
             </div>
             <div class="hero-actions">
                 <a href="#work" class="btn">See case studies</a>
+                <a href="#experience" class="btn ghost">Experience</a>
+                <a href="mailto:marebuffi@gmail.com" class="btn ghost">Email me</a>
                 <a href="https://linkedin.com/in/mario-rebuffi" target="_blank" rel="noopener" class="btn ghost">LinkedIn</a>
             </div>
         </div>
@@ -400,7 +455,7 @@
         </div>
         <div class="tile stat s2"><span>Years designing security web apps</span><b>12</b></div>
         <div class="tile stat s2"><span>Developers on my design system</span><b>50+</b></div>
-        <div class="tile stat s2 wide-sm"><span>Plugins shipped in my side project</span><b>21</b></div>
+        <div class="tile stat s2 wide-sm"><span>Musicians using my audio plugins</span><b>500+</b></div>
     </header>
 
     <!-- CASE STUDIES -->
@@ -414,7 +469,7 @@
             <p class="label">Faraday Security · 2021-2026</p>
             <h3>Modernizing a legacy security platform</h3>
             <p>Faraday's vulnerability management platform had grown for a decade with no dedicated design practice. Enterprise security teams depended on it daily, but core workflows were dated and inconsistent.</p>
-            <p>I joined as the company's UX lead and built the practice from zero: user research, redesigned core workflows, and the design system the whole team builds on. Every feature went through my pipeline of user stories, Mermaid flows, Sketch designs, and Zeplin handoff, so front-end and back-end developers implemented from a single source of truth.</p>
+            <p>I established Faraday’s UX practice and led a team of four. We conducted user research and redesigned core workflows for security teams. I created a shared design system and paired user stories with workflow diagrams and interface specs so engineers could see how each screen fit into an investigation.</p>
             <div class="tags"><span class="tag">UX lead</span><span class="tag">Research</span><span class="tag">Design system</span><span class="tag">Legacy modernization</span></div>
         </article>
         <div class="tile shot s3"><button data-full="screens/faraday-dashboard-1.png" aria-label="Enlarge Faraday dashboard"><img src="screens/faraday-dashboard-1.png" alt="Faraday vulnerability dashboard" loading="lazy"></button></div>
@@ -427,11 +482,41 @@
         <div class="tile shot s3 r2"><button data-full="screens/styleguide.png" aria-label="Enlarge styleguide"><img src="screens/styleguide.png" alt="Enterprise Living Styleguide" loading="lazy"></button></div>
         <article class="tile case-text s3">
             <p class="label">Intel Security / McAfee · 2015-2021</p>
-            <h3>A design system developers actually use</h3>
-            <p>Dozens of product teams shipped UI independently, and designs drifted from code the moment they were handed off. I designed and coded the Enterprise Living Styleguide: working HTML components packaged as an npm module that plugged into each team's build. When the styleguide updated, every product updated with it. I owned visual design, component code, documentation, and adoption.</p>
+            <h3>One component library for all Intel Security products</h3>
+            <p>Dozens of teams built their own interfaces, and the code often drifted from the designs. I built the Enterprise Living Styleguide with the same HTML components developers installed through npm. Teams could use the documented examples directly in their products and pick up changes through their existing builds.</p>
         </article>
         <div class="tile stat dark s2"><span>Developers using it</span><b>50+</b></div>
         <div class="tile stat s1 logos"><span class="label">Adopted by</span><b style="font-family:var(--display);font-size:22px;letter-spacing:-0.02em;line-height:1.1">All Intel Security products</b></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <div class="section-head" id="experience">
+        <h2>Experience</h2>
+        <span class="label">15+ years in product</span>
+    </div>
+    <section class="grid">
+        <div class="tile s6 jobs">
+            <div class="job"><div class="when">2021 - 2026<br>Remote</div><div><h4>Lead UX Designer</h4><div class="co">Faraday Security</div><p>Built the UX practice and led a team of four on a vulnerability management platform. Led user research, redesigned core workflows and introduced a design system shared by designers and engineers.</p><span class="hl">Research · Interaction design · Design systems</span></div></div>
+            <div class="job"><div class="when">2015 - 2021<br>Córdoba (ASDC)</div><div><h4>Lead UX Designer</h4><div class="co">Intel Corporation (McAfee)</div><p>On-site at Intel's Argentina Site Development Center. Created the Enterprise Living Styleguide adopted across all Intel Security products, and a reusable component library used by 50+ developers.</p><span class="hl">50+ developers</span></div></div>
+            <div class="job"><div class="when">2014 - 2015<br>Córdoba (ASDC)</div><div><h4>UI/UX Developer</h4><div class="co">Intel Corporation (McAfee)</div><p>Built the TrueKey password manager UI across Windows, Android, iOS, and web. Pioneered a single-source view layer for consistent cross-platform UX.</p><span class="hl">4 platforms, 1 codebase</span></div></div>
+            <div class="job"><div class="when">2017 - Present<br>Ongoing project</div><div><h4>Founder &amp; Solo Developer</h4><div class="co">GrooveLab FX</div><p>Design and code audio plugins for 500+ musicians. I build the interfaces, write real-time audio processing in C++ and run the online store, licensing and support.</p><span class="hl">12 current plugins · 16 archived</span></div></div>
+            <div class="job"><div class="when">2012 - 2014</div><div><h4>Front-End Developer &amp; Tech Lead</h4><div class="co">Harriague &amp; Associates</div><p>Led teams of 4-8 developers on web and cloud projects using SCRUM, from stakeholder workshops through deployment.</p></div></div>
+            <div class="job"><div class="when">2009 - 2012</div><div><h4>Front-End Developer &amp; Web Designer</h4><div class="co">Black Box Argentina · Santex America</div><p>CMS development (Drupal, WordPress, Joomla) with a focus on web standards and usability.</p></div></div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <div class="section-head" id="skills">
+        <h2>Skills</h2>
+        <span class="label">Design + code</span>
+    </div>
+    <section class="grid">
+        <div class="tile dark skill s2"><h4>Design &amp; prototyping</h4><div class="tags"><span class="tag">Figma</span><span class="tag">Sketch</span><span class="tag">Design systems &amp; tokens</span><span class="tag">User research</span><span class="tag">Prototyping in code</span><span class="tag">Adobe CS</span></div></div>
+        <div class="tile skill s2"><h4>Front-end</h4><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Web standards</span><span class="tag">Cross-browser compatibility</span><span class="tag">Progressive enhancement</span><span class="tag">React</span><span class="tag">WebGL / GLSL shaders</span><span class="tag">Web animation</span><span class="tag">Video with web animation</span><span class="tag">WCAG</span></div></div>
+        <div class="tile skill s2 wide-sm"><h4>AI-augmented workflow</h4><div class="tags"><span class="tag">Claude Code (agent orchestration)</span><span class="tag">Codex (adversarial review)</span><span class="tag">MCP: Figma &amp; Blender</span><span class="tag">ComfyUI</span></div></div>
+        <div class="tile skill s2"><h4>Engineering</h4><div class="tags"><span class="tag">C++</span><span class="tag">DSP</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Heroku</span></div></div>
+        <div class="tile skill s2"><h4>Process</h4><div class="tags"><span class="tag">Git / GitLab</span><span class="tag">Agile / SCRUM</span><span class="tag">CI/CD</span></div></div>
+        <div class="tile skill s2 wide-sm"><h4>Languages</h4><div class="tags"><span class="tag">Spanish (native)</span><span class="tag">English (professional)</span></div></div>
     </section>
 
     <!-- CRAFT -->
@@ -473,6 +558,34 @@
         </div>
     </section>
 
+    <div class="section-head" id="motion">
+        <h2>Motion design</h2>
+        <span class="label">GrooveLab FX · Product reels</span>
+        <button id="preview-toggle" hidden>Pause previews</button>
+    </div>
+    <section class="reels" aria-label="GrooveLab FX product reels">
+        <a class="reel" href="screens/reels/Df5g0uACbmG.mp4" aria-label="Play VIBE with sound">
+            <span class="reel-frame"><img src="screens/reels/Df5g0uACbmG.jpg" loading="lazy" alt=""></span>
+            <strong>VIBE</strong>
+            <span class="muted">Micro-looper</span>
+        </a>
+        <a class="reel" href="screens/reels/DhAzIfFCXp0.mp4" aria-label="Play Ambient Bundle with sound">
+            <span class="reel-frame"><img src="screens/reels/DhAzIfFCXp0.jpg" loading="lazy" alt=""></span>
+            <strong>Ambient Bundle</strong>
+            <span class="muted">Four plugins, one track</span>
+        </a>
+        <a class="reel" data-preview-start="12" href="screens/reels/DhDOjUbikSM.mp4" aria-label="Play Imperial Echo with sound">
+            <span class="reel-frame"><img src="screens/reels/imperial-echo.jpg" loading="lazy" alt=""></span>
+            <strong>Imperial Echo</strong>
+            <span class="muted">Pitch-shifting delay</span>
+        </a>
+        <a class="reel" data-preview-start="12" href="screens/reels/DhEFPXGiO0z.mp4" aria-label="Play Tailgate with sound">
+            <span class="reel-frame"><img src="screens/reels/tailgate.jpg" loading="lazy" alt=""></span>
+            <strong>Tailgate</strong>
+            <span class="muted">Memory delay</span>
+        </a>
+    </section>
+
     <!-- GALLERY -->
     <div class="section-head">
         <h2>More work</h2>
@@ -511,10 +624,10 @@
     <section class="grid" aria-label="GrooveLab FX">
         <article class="tile dark feature s6">
             <div>
-                <p class="label">My ongoing project · Latest release: Prometheus</p>
-                <h2 style="margin-top:10px">An audio plugin company I built and keep shipping</h2>
-                <p class="muted">GrooveLab FX started in 2017 as a side project and grew into a real product line: 21 commercial VST/AU plugins used by 500+ musicians. I design and code every interface, write the real-time C++ DSP, and build the website, store, and licensing around them. It keeps my product and engineering skills sharp on something with paying users.</p>
-                <p class="muted">Pictured: <strong style="color:var(--dark-fg)">Prometheus</strong>, an analog guitar synth released this year. VCO, sub octave and ring modulator that track every note you play.</p>
+                <p class="label">Founder · Designer · Developer</p>
+                <h2 style="margin-top:10px">Audio tools for 500+ musicians</h2>
+                <p class="muted">I founded GrooveLab FX in 2017. I design each plugin’s controls, write the real-time audio code in C++ and support the musicians who use it. I also built the store and licensing system.</p>
+                <p class="muted"><strong style="color:var(--dark-fg)">Prometheus</strong> turns guitar notes into synth sounds. Players can blend an oscillator, a sub-octave and a ring modulator.</p>
                 <div class="links">
                     <a href="https://groovelab-fx.com" target="_blank" rel="noopener">groovelab-fx.com ↗</a>
                     <a href="https://groovelab-fx.com/prometheus" target="_blank" rel="noopener">Prometheus ↗</a>
@@ -524,7 +637,7 @@
         </article>
 
         <div class="tile stat s2"><span>Customers</span><b>500+</b></div>
-        <div class="tile stat s2"><span>Plugins shipped</span><b>21</b></div>
+        <div class="tile stat s2"><span>Current plugins</span><b>12</b></div>
         <div class="tile stat s2 wide-sm"><span>Shipping since</span><b>2017</b></div>
 
         <div class="tile dark pipeline s3">
@@ -545,16 +658,18 @@
 
         <div class="tile s6 plugins" aria-label="Current lineup">
             <div class="tile-head"><h4>Current lineup</h4><span class="label">Every UI designed and coded by me</span></div>
+            <a class="plugin" href="https://groovelab-fx.com/theflipper" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/theflipper.png" alt="The Flipper plugin" loading="lazy"></div><div><b>The Flipper</b><span>Dual-loop optical tremolo</span></div></a>
+            <a class="plugin" href="https://groovelab-fx.com/tailgate" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/tailgate.png" alt="Tailgate plugin" loading="lazy"></div><div><b>Tailgate</b><span>Memory delay</span></div></a>
+            <a class="plugin" href="https://groovelab-fx.com/prometheus" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/prometheus.png" alt="Prometheus plugin" loading="lazy"></div><div><b>Prometheus</b><span>Analog guitar synthesizer</span></div></a>
             <a class="plugin" href="https://groovelab-fx.com/vibe" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/vibe.png" alt="VIBE plugin" loading="lazy"></div><div><b>VIBE</b><span>Ambient reverb, delay, micro-looper</span></div></a>
             <a class="plugin" href="https://groovelab-fx.com/imperial-echo" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/imperial-echo.png" alt="Imperial Echo plugin" loading="lazy"></div><div><b>Imperial Echo</b><span>Analog delay, pitch shifter</span></div></a>
             <a class="plugin" href="https://groovelab-fx.com/pot25" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/pot25.png" alt="POT2.5 plugin" loading="lazy"></div><div><b>POT2.5</b><span>Polyphonic octave transposer</span></div></a>
             <a class="plugin" href="https://groovelab-fx.com/mt-iii" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/mt-iii.png" alt="MT-III plugin" loading="lazy"></div><div><b>MT-III</b><span>Envelope filter</span></div></a>
             <a class="plugin" href="https://groovelab-fx.com/dt-100" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/dt-100.png" alt="DT-100 plugin" loading="lazy"></div><div><b>DT-100</b><span>Realtime pitch shifter</span></div></a>
-            <a class="plugin" href="https://groovelab-fx.com/axonic-x6" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/axonic-x6.png" alt="Axonic X6 plugin" loading="lazy"></div><div><b>Axonic X6</b><span>Virtual pedalboard multi-FX</span></div></a>
             <a class="plugin" href="https://groovelab-fx.com/axonic2" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/axonic2.png" alt="Axonic 2 plugin" loading="lazy"></div><div><b>Axonic 2</b><span>Analog circuit emulation</span></div></a>
             <a class="plugin" href="https://groovelab-fx.com/carrot2" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/carrot2.png" alt="Carrot II plugin" loading="lazy"></div><div><b>Carrot II</b><span>Guitar tone suite</span></div></a>
+            <a class="plugin" href="https://groovelab-fx.com/axonic-x6" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/axonic-x6.png" alt="Axonic X6 plugin" loading="lazy"></div><div><b>Axonic X6</b><span>Virtual pedalboard multi-FX</span></div></a>
             <a class="plugin" href="https://groovelab-fx.com/vbc" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/vbc.png" alt="VBC plugin" loading="lazy"></div><div><b>VBC</b><span>Virtual breath controller</span></div></a>
-            <a class="plugin" href="https://groovelab-fx.com/prometheus" target="_blank" rel="noopener"><div class="stage"><img src="screens/products/full/prometheus.png" alt="Prometheus plugin" loading="lazy"></div><div><b>Prometheus</b><span>Analog guitar synthesizer</span></div></a>
         </div>
 
         <div class="tile s6 archive collapsed" id="archiveGrid" aria-label="Archive">
@@ -576,36 +691,6 @@
             <a href="https://groovelab-fx.com/groovycab" target="_blank" rel="noopener" title="GroovyCab"><div class="stage"><img src="screens/products/full/groovycab.jpg" alt="GroovyCab" loading="lazy"></div></a>
             <a href="https://groovelab-fx.com/ir-x" target="_blank" rel="noopener" title="IR-X"><div class="stage"><img src="screens/products/full/ir-x.jpg" alt="IR-X" loading="lazy"></div></a>
         </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <div class="section-head" id="experience">
-        <h2>Experience</h2>
-        <span class="label">15+ years in product</span>
-    </div>
-    <section class="grid">
-        <div class="tile s6 jobs">
-            <div class="job"><div class="when">2017 - Present<br>Ongoing project</div><div><h4>Founder &amp; Solo Developer</h4><div class="co">GrooveLab FX</div><p>Founded and run an indie audio software company with 21 commercial VST/AU plugins. I own the entire product lifecycle: C++ DSP, GUI design and implementation, cross-platform builds, the groovelab-fx.com website and e-commerce backend (Node.js, PostgreSQL), payments, and support.</p><span class="hl">21 shipped products</span></div></div>
-            <div class="job"><div class="when">2021 - 2026<br>Remote</div><div><h4>Lead UX Designer</h4><div class="co">Faraday Security</div><p>Led a UX team of 4 for a vulnerability management platform, owning the design-to-development pipeline: user stories, epics, GitLab issues, Mermaid flows, and Sketch designs handed off via Zeplin. Modernized a legacy product to new standards.</p><span class="hl">End-to-end UX ownership</span></div></div>
-            <div class="job"><div class="when">2015 - 2021<br>Córdoba (ASDC)</div><div><h4>Lead UX Designer</h4><div class="co">Intel Corporation (McAfee)</div><p>On-site at Intel's Argentina Site Development Center. Created the Enterprise Living Styleguide adopted across all Intel Security products, and a reusable component library used by 50+ developers.</p><span class="hl">50+ developers</span></div></div>
-            <div class="job"><div class="when">2014 - 2015<br>Córdoba (ASDC)</div><div><h4>UI/UX Developer</h4><div class="co">Intel Corporation (McAfee)</div><p>Built the TrueKey password manager UI across Windows, Android, iOS, and web. Pioneered a single-source view layer for consistent cross-platform UX.</p><span class="hl">4 platforms, 1 codebase</span></div></div>
-            <div class="job"><div class="when">2012 - 2014</div><div><h4>Front-End Developer &amp; Tech Lead</h4><div class="co">Harriague &amp; Associates</div><p>Led teams of 4-8 developers on web and cloud projects using SCRUM, from stakeholder workshops through deployment.</p></div></div>
-            <div class="job"><div class="when">2009 - 2012</div><div><h4>Front-End Developer &amp; Web Designer</h4><div class="co">Black Box Argentina · Santex America</div><p>CMS development (Drupal, WordPress, Joomla) with a focus on web standards and usability.</p></div></div>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <div class="section-head" id="skills">
-        <h2>Skills</h2>
-        <span class="label">Design + code</span>
-    </div>
-    <section class="grid">
-        <div class="tile dark skill s2"><h4>AI-augmented workflow</h4><div class="tags"><span class="tag">Claude Code (agent orchestration)</span><span class="tag">Codex (adversarial review)</span><span class="tag">MCP: Figma &amp; Blender</span><span class="tag">ComfyUI</span></div></div>
-        <div class="tile skill s2"><h4>Design &amp; prototyping</h4><div class="tags"><span class="tag">Figma</span><span class="tag">Sketch</span><span class="tag">Design systems &amp; tokens</span><span class="tag">User research</span><span class="tag">Prototyping in code</span><span class="tag">Adobe CS</span></div></div>
-        <div class="tile skill s2 wide-sm"><h4>Front-end</h4><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Web standards</span><span class="tag">Cross-browser compatibility</span><span class="tag">Progressive enhancement</span><span class="tag">React</span><span class="tag">WebGL / GLSL shaders</span><span class="tag">Web animation</span><span class="tag">Video with web animation</span><span class="tag">WCAG</span></div></div>
-        <div class="tile skill s2"><h4>Engineering</h4><div class="tags"><span class="tag">C++</span><span class="tag">DSP</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Heroku</span></div></div>
-        <div class="tile skill s2"><h4>Process</h4><div class="tags"><span class="tag">Git / GitLab</span><span class="tag">Agile / SCRUM</span><span class="tag">CI/CD</span></div></div>
-        <div class="tile skill s2 wide-sm"><h4>Languages</h4><div class="tags"><span class="tag">Spanish (native)</span><span class="tag">English (professional)</span></div></div>
     </section>
 
     <!-- TESTIMONIALS -->
@@ -641,6 +726,11 @@
         <div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
     </footer>
 </div>
+
+<dialog id="reel-player" aria-label="Product reel">
+    <video controls playsinline></video>
+    <button type="button" aria-label="Close video" autofocus>&times;</button>
+</dialog>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
     <button class="lightbox-close" aria-label="Close">&times;</button>
@@ -714,27 +804,43 @@
         archiveToggle.textContent = open ? 'Hide earlier plugins' : 'Show 16 earlier plugins';
     });
 
-    // Live shader: flowing light bands in the accent palette; pauses off-screen, renders one still frame with reduced motion
+    // Live shader: iridescent spiral shell; pauses off-screen, renders one still frame with reduced motion
     (function () {
         const canvas = document.getElementById('shader');
         const gl = canvas && canvas.getContext('webgl', { antialias: false });
         if (!gl) return;
         const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-        const fs = [
-            'precision mediump float;uniform vec2 r;uniform float t;',
-            'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
-            'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
-            'return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
-            'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
-            'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*2.2;',
-            'float q=fbm(p+vec2(0.,t*.06));float w=fbm(p+q*1.8+vec2(t*.05,-t*.03));',
-            'float band=smoothstep(.15,.0,abs(sin(w*7.+t*.25))*.5-.08);',
-            'vec3 col=mix(vec3(.05,.06,.08),vec3(.13,.11,.32),w);',
-            'col+=band*mix(vec3(.36,.29,1.),vec3(.94,.54,.29),uv.x)*.55;',
-            'col+=pow(w,3.)*vec3(.35,.3,.9)*.6;',
-            'col*=1.-.5*pow(length(uv-.5),2.);',
-            'gl_FragColor=vec4(col,1.);}'
-        ].join('\n');
+        const fs = `
+            precision highp float;
+            uniform vec2 r;
+            uniform float t;
+
+            void main() {
+                vec2 uv = gl_FragCoord.xy / r;
+                vec2 p = (uv - vec2(.59, .66)) * vec2(r.x/r.y, 1.);
+                p.y += .22*p.x;
+                p.x *= .73;
+                float radius = length(p);
+                float angle = atan(p.y, p.x);
+                float twist = angle + .23*t + 1.8*radius;
+
+                // Bend concentric ribs around a slowly turning, scalloped opening.
+                float wave = sin(3.*twist + .65*sin(2.*angle - .31*t));
+                float depth = log(radius + .055) + .19*wave
+                            + .08*cos(5.*angle - .29*t + 3.*radius);
+                float phase = 28.*depth - 1.4*t;
+                float rib = .5 + .5*cos(phase);
+                float glint = pow(rib, 12.);
+                float light = .5 + .5*sin(2.*angle + 4.*depth + .42*t);
+                vec3 ink = vec3(.028,.024,.105);
+                vec3 tint = mix(vec3(.24,.12,.96), vec3(.25,.88,1.), light);
+                tint = mix(tint, vec3(1.,.43,.24), smoothstep(.25,.98,cos(twist - .8*depth)));
+                float fold = smoothstep(-.96,.85,wave);
+                vec3 color = tint * (.12 + .48*rib + .52*glint) * (.32 + .8*fold);
+                color += vec3(.58,.48,.65)*glint*pow(light,4.);
+                float opening = smoothstep(-2.05,-1.11,depth);
+                gl_FragColor = vec4(ink + color*opening, 1.);
+            }`;
         function compile(type, src) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
         const prog = gl.createProgram();
         gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
@@ -770,6 +876,80 @@
             cancelAnimationFrame(raf);
             if (visible) raf = requestAnimationFrame(loop);
         }).observe(canvas);
+    })();
+
+    // Share one muted preview across visible cards. Keep full playback user-initiated.
+    (function () {
+        const cards = [...document.querySelectorAll('.reel')];
+        const toggle = document.getElementById('preview-toggle');
+        const dialog = document.getElementById('reel-player');
+        const player = dialog.querySelector('video');
+        if (!dialog.showModal) return;
+        const preview = document.createElement('video');
+        preview.muted = preview.playsInline = true;
+        preview.setAttribute('aria-hidden', 'true');
+        const visible = new Set();
+        let enabled = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+        let current, timer;
+        function stop() {
+            clearTimeout(timer);
+            preview.pause();
+            preview.remove();
+            current = null;
+        }
+        function show(card) {
+            if (!enabled || dialog.open || document.hidden || !card) return stop();
+            if (card === current) return;
+            stop();
+            current = card;
+            preview.src = card.href + (card.dataset.previewStart ? "#t=" + card.dataset.previewStart : "");
+            card.querySelector('.reel-frame').append(preview);
+            preview.play().catch(() => { if (current === card && preview.paused) stop(); });
+            timer = setTimeout(() => {
+                const list = cards.filter(c => visible.has(c));
+                const next = list[(list.indexOf(card) + 1) % list.length];
+                stop();
+                show(next);
+            }, 6000);
+        }
+        function sync() {
+            toggle.textContent = enabled ? 'Pause previews' : 'Play previews';
+            show(visible.has(current) ? current : cards.find(c => visible.has(c)));
+        }
+        const observer = new IntersectionObserver(entries => {
+            for (const e of entries) {
+                if (e.intersectionRatio >= .35) visible.add(e.target);
+                else visible.delete(e.target);
+            }
+            sync();
+        }, { threshold: .35 });
+        cards.forEach(card => {
+            observer.observe(card);
+            card.addEventListener('pointerenter', e => {
+                if (e.pointerType === 'mouse' && visible.has(card)) show(card);
+            });
+            card.addEventListener('click', e => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                stop();
+                dialog.setAttribute('aria-label', card.querySelector('strong').textContent);
+                player.src = card.href;
+                dialog.showModal();
+                player.play().catch(() => {}); // Native controls remain available.
+            });
+        });
+        toggle.hidden = false;
+        toggle.onclick = () => { enabled = !enabled; sync(); };
+        document.addEventListener('visibilitychange', sync);
+        dialog.querySelector('button').onclick = () => dialog.close();
+        dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+        dialog.onclose = () => {
+            player.pause();
+            player.removeAttribute('src');
+            player.load();
+            sync();
+        };
+        sync();
     })();
 
     // Gallery show-more
